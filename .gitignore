@@ -1,0 +1,34 @@
+# Env / secrets
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+
+# Logs
+data/app.log
+*.log
+logs/
+
+# Databases
+*.db
+*.sqlite3
+*.session
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Explicit required entries
+credentials.json
+token.json
+*.sqlite

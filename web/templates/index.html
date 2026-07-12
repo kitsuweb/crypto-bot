@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRYPTOBOT SaaS</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="/static/style.css?v=9">
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="app-header">
+  <div class="header-avatar" id="headerAvatar" aria-hidden="true">H</div>
+  <div class="header-title-block">
+    <h1 class="header-title">Bybit Quant Control</h1>
+    <div class="header-sub">Noir UI</div>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="icon-btn" id="btnClose" title="Close" aria-label="Close">X</button>
+    <button type="button" class="icon-btn" id="btnMenu" title="Menu" aria-label="Menu">...</button>
+  </div>
+</header>
+
+<!-- ================= STATUS ================= -->
+<section id="tab-status" class="tab active fade-in panel panel--active">
+
+  <h1 class="title">Dashboard</h1>
+
+  <div class="card balance-card">
+    <p class="label portfolio-label">Portfolio Value</p>
+    <h2 id="balance">$0.00</h2>
+    <p id="dailyPnl" class="green">+0.00 USDT</p>
+    <div class="status-pills">
+      <span class="pill">Positions: <strong id="pillPos">0</strong></span>
+      <span class="pill" id="pillMacro">MACRO: <strong>OFF</strong></span>
+    </div>
+    <div class="sentiment-wrap">
+      <p class="label portfolio-label sentiment-caption">Market sentiment</p>
+      <div class="sentiment-track" aria-hidden="true">
+        <div class="sentiment-seg sentiment-seg--long"></div>
+        <div class="sentiment-seg sentiment-seg--short"></div>
+        <div class="sentiment-seg sentiment-seg--neutral"></div>
+      </div>
+      <div class="sentiment-legend">
+        <span class="sentiment-legend-long">L <span class="sentiment-pct-long">0%</span></span>
+        <span class="sentiment-legend-neutral">N <span class="sentiment-pct-neutral">0%</span></span>
+        <span class="sentiment-legend-short">S <span class="sentiment-pct-short">0%</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card active-position-card" id="active-position-card">
+    <div class="active-position-head">
+      <div class="active-position-left">
+        <div class="coin-logo active-coin-logo" id="activeCoinLogo">B</div>
+        <div>
+          <p class="active-title" id="activeSymbol">BTC/USDT</p>
+          <p class="active-sub" id="activeMode">Perpetual</p>
+        </div>
+      </div>
+      <div class="active-position-pnl" id="activePnl">+$0.00</div>
+    </div>
+    <div class="active-stats-grid">
+      <div><p class="active-stat-label">Size</p><p class="active-stat-val" id="activeSize">0.00</p></div>
+      <div><p class="active-stat-label">Entry Price</p><p class="active-stat-val" id="activeEntry">0.00</p></div>
+      <div><p class="active-stat-label">Mark Price</p><p class="active-stat-val" id="activeMark">0.00</p></div>
+    </div>
+  </div>
+
+  <div class="card control-panel">
+    <h3>Risk Management</h3>
+
+    <div class="quick-grid">
+      <button type="button" class="quick-item" id="qaHistory">Orders</button>
+      <button type="button" class="quick-item" id="qaKeys">API Keys</button>
+    </div>
+
+    <div class="noir-input-row">
+      <div class="input-label">Risk per trade</div>
+      <div class="input-group">
+        <input id="risk-input" type="number" value="">
+        <span class="input-suffix">%</span>
+        <button id="apply-risk-btn" class="noir-btn-small">SET</button>
+      </div>
+    </div>
+
+    <div class="noir-input-row">
+      <div class="input-label">Leverage</div>
+      <div class="input-group">
+        <input id="leverage-input" type="number" value="">
+        <span class="input-suffix">x</span>
+        <button id="apply-leverage-btn" class="noir-btn-small">SET</button>
+      </div>
+    </div>
+
+    <button id="killswitch-btn" class="noir-btn">PAUSE BOT</button>
+  </div>
+
+</section>
+
+<!-- ================= MARKETS ================= -->
+<section id="tab-markets" class="tab panel">
+  <h1 class="title">Markets</h1>
+  <p class="label portfolio-label" style="margin-bottom: 10px">
+    Цены и сигнал ансамбля (SuperSignal + др.). Переключатель — участие в вотчлисте бота.
+  </p>
+  <div class="card markets-card-shell">
+    <div id="markets-list" class="markets-grid" role="list"></div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section id="tab-stats" class="tab panel">
+
+  <div class="header">
+    <h1 class="title">Performance Analytics</h1>
+    <select>
+      <option>Last 30 Days</option>
+    </select>
+  </div>
+
+  <div class="grid stats-grid">
+    <div class="card">
+      <p>Winrate</p>
+      <h3 id="stat-winrate">0.0%</h3>
+    </div>
+
+    <div class="card">
+      <p>Total Trades</p>
+      <h3 id="stat-trades">0</h3>
+    </div>
+
+    <div class="card">
+      <p>Net Profit</p>
+      <h3 id="stat-net-pnl">$0</h3>
+    </div>
+  </div>
+
+  <div class="card chart chart-container">
+    <canvas id="pnlChart"></canvas>
+  </div>
+
+  <div class="card">
+    <h3 class="section-title">Open Positions</h3>
+    <div id="positionsBody"></div>
+  </div>
+
+</section>
+
+<!-- ================= LOGS ================= -->
+<section id="tab-logs" class="tab panel">
+
+  <h1 class="title">Logs</h1>
+
+  <div id="log-container" class="card">
+    <p class="log success">[INFO] Bot started</p>
+    <p class="log">[SYSTEM] Connecting...</p>
+  </div>
+
+</section>
+
+</div>
+
+<div id="app-heartbeat" aria-live="polite">🟡 API: -- | Tickers: --</div>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar app-footer footer-nav">
+  <button class="nav-item nav-item--active" data-nav="status">Dashboard</button>
+  <button class="nav-item" data-nav="markets">Markets</button>
+  <button class="nav-item" data-nav="stats">Stats</button>
+  <button class="nav-item" data-nav="logs">Logs</button>
+</nav>
+
+<script src="/static/app.js?v=9"></script>
+
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRYPTOBOT SaaS</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- ================= DASHBOARD ================= -->
+<section id="dashboard" class="tab active fade-in">
+
+  <h1 class="title">Dashboard</h1>
+
+  <div class="card">
+    <p class="label">Portfolio Value</p>
+    <h2>$228,540.23</h2>
+    <p class="green">+18.67%</p>
+  </div>
+
+  <div class="card chart">
+    <canvas id="pnlChart"></canvas>
+  </div>
+
+  <div class="card">
+    <p class="label">Active Position</p>
+    <h3>BTC/USDT</h3>
+    <p class="green">+$3,245.67</p>
+  </div>
+
+</section>
+
+<!-- ================= STATS ================= -->
+<section id="stats" class="tab">
+
+  <div class="header">
+    <h1 class="title">Performance Analytics</h1>
+    <select>
+      <option>Last 30 Days</option>
+    </select>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <p>Winrate</p>
+      <h3 id="stat-winrate" class="green">68.5%</h3>
+    </div>
+
+    <div class="card">
+      <p>Total Trades</p>
+      <h3 id="stat-trades">142</h3>
+    </div>
+
+    <div class="card">
+      <p>Net Profit</p>
+      <h3 id="stat-net-pnl" class="green">+$2,450</h3>
+    </div>
+
+    <div class="card">
+      <p>Max Drawdown</p>
+      <h3 class="red">-4.2%</h3>
+    </div>
+  </div>
+
+  <div class="card chart">
+    <canvas id="pnlChart"></canvas>
+  </div>
+
+  <div class="card">
+    <h3 class="section-title">Recent Trades</h3>
+
+    <div class="trade">
+      <div>
+        <strong>BTC/USDT</strong>
+        <span>LONG</span>
+      </div>
+      <p class="green">+$45.20</p>
+    </div>
+
+    <div class="trade">
+      <div>
+        <strong>ETH/USDT</strong>
+        <span>SHORT</span>
+      </div>
+      <p class="red">-$12.00</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= LOGS ================= -->
+<section id="logs" class="tab">
+
+  <h1 class="title">Logs</h1>
+
+  <div id="log-container" class="card">
+    <p class="log success">[INFO] Bot started</p>
+    <p class="log">[SYSTEM] Connecting...</p>
+  </div>
+
+</section>
+
+<!-- ================= SETTINGS ================= -->
+<section id="settings" class="tab">
+
+  <h1 class="title">Settings</h1>
+
+  <div class="card">
+    <h3>API Connection</h3>
+    <input type="password" value="••••••••••">
+    <input type="password" value="••••••••••">
+    <button class="btn">Save</button>
+  </div>
+
+  <div class="card">
+    <h3>Risk Management</h3>
+
+    <input id="risk-input" type="number" value="5.0">
+    <input id="leverage-input" type="number" value="20">
+
+    <button id="apply-settings-btn" class="btn">Apply</button>
+  </div>
+
+</section>
+
+</div>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+  <button onclick="showTab('dashboard')">Dashboard</button>
+  <button onclick="showTab('stats')">Stats</button>
+  <button onclick="showTab('logs')">Logs</button>
+  <button onclick="showTab('settings')">Settings</button>
+</nav>
+
+<!-- ================= JS ================= -->
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.classList.remove('active', 'fade-in');
+  });
+
+  const activeTab = document.getElementById(id);
+  activeTab.classList.add('active');
+
+  setTimeout(() => {
+    activeTab.classList.add('fade-in');
+  }, 10);
+}
+
+/* ================= CHART ================= */
+function initChart(labels, data) {
+  const ctx = document.getElementById('pnlChart').getContext('2d');
+
+  const gradient = ctx.createLinearGradient(0, 0, 0, 200);
+  gradient.addColorStop(0, 'rgba(16,185,129,0.4)');
+  gradient.addColorStop(1, 'rgba(16,185,129,0)');
+
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [{
+        data: data,
+        borderColor: '#10b981',
+        backgroundColor: gradient,
+        fill: true,
+        tension: 0.4,
+        borderWidth: 2,
+        pointRadius: 0
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        x: { display: false },
+        y: { display: false }
+      }
+    }
+  });
+}
+
+/* demo init */
+initChart(
+  ['1','2','3','4','5','6'],
+  [100, 200, 150, 300, 280, 400]
+);
+</script>
+
+</body>
+</html>

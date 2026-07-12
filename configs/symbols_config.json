@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "interval": "15m",
+  "history": "2025 full year (UTC)",
+  "initial_capital": 1000.0,
+  "min_trades_filter": 100,
+  "symbols": {
+    "BTCUSDT": {
+      "hyperparams": {
+        "adx_threshold": 20.0,
+        "vol_mult": 1.3,
+        "sl_mult_pas": 1.2,
+        "tp_mult_pas": 5.0,
+        "sl_mult_tb": 3.5
+      },
+      "in_sample": {
+        "net_pnl_pct": -10.3583,
+        "winrate": 20.3846,
+        "trades_count": 520,
+        "tb_pnl_pct": 7.592292,
+        "pas_pnl_pct": -17.950592
+      }
+    },
+    "ETHUSDT": {
+      "hyperparams": {
+        "adx_threshold": 23.0,
+        "vol_mult": 1.2,
+        "sl_mult_pas": 1.2,
+        "tp_mult_pas": 4.0,
+        "sl_mult_tb": 3.5
+      },
+      "in_sample": {
+        "net_pnl_pct": 37.21071,
+        "winrate": 25.7443,
+        "trades_count": 571,
+        "tb_pnl_pct": 12.53427,
+        "pas_pnl_pct": 24.676441
+      }
+    },
+    "SOLUSDT": {
+      "hyperparams": {
+        "adx_threshold": 22.0,
+        "vol_mult": 1.2,
+        "sl_mult_pas": 1.2,
+        "tp_mult_pas": 5.0,
+        "sl_mult_tb": 4.0
+      },
+      "in_sample": {
+        "net_pnl_pct": 110.285181,
+        "winrate": 23.5514,
+        "trades_count": 535,
+        "tb_pnl_pct": 31.572262,
+        "pas_pnl_pct": 78.712918
+      }
+    },
+    "XRPUSDT": {
+      "hyperparams": {
+        "adx_threshold": 20.0,
+        "vol_mult": 1.3,
+        "sl_mult_pas": 1.2,
+        "tp_mult_pas": 7.0,
+        "sl_mult_tb": 3.0
+      },
+      "in_sample": {
+        "net_pnl_pct": -9.794638,
+        "winrate": 17.3729,
+        "trades_count": 472,
+        "tb_pnl_pct": 16.508657,
+        "pas_pnl_pct": -26.303296
+      }
+    },
+    "AAVEUSDT": {
+      "hyperparams": {
+        "adx_threshold": 20.0,
+        "vol_mult": 1.3,
+        "sl_mult_pas": 1.2,
+        "tp_mult_pas": 5.0,
+        "sl_mult_tb": 3.0
+      },
+      "in_sample": {
+        "net_pnl_pct": 90.845687,
+        "winrate": 23.4834,
+        "trades_count": 511,
+        "tb_pnl_pct": -7.791047,
+        "pas_pnl_pct": 98.636733
+      }
+    },
+    "GALAUSDT": {
+      "hyperparams": {
+        "adx_threshold": 23.0,
+        "vol_mult": 1.3,
+        "sl_mult_pas": 1.5,
+        "tp_mult_pas": 4.0,
+        "sl_mult_tb": 3.5
+      },
+      "in_sample": {
+        "net_pnl_pct": -0.019364,
+        "winrate": 27.3333,
+        "trades_count": 450,
+        "tb_pnl_pct": -7.374539,
+        "pas_pnl_pct": 7.355175
+      }
+    },
+    "ENAUSDT": {
+      "hyperparams": {
+        "adx_threshold": 20.0,
+        "vol_mult": 1.2,
+        "sl_mult_pas": 1.2,
+        "tp_mult_pas": 4.0,
+        "sl_mult_tb": 3.5
+      },
+      "in_sample": {
+        "net_pnl_pct": 9.830651,
+        "winrate": 24.5115,
+        "trades_count": 563,
+        "tb_pnl_pct": 7.831964,
+        "pas_pnl_pct": 1.998687
+      }
+    },
+    "DOGEUSDT": {
+      "hyperparams": {
+        "adx_threshold": 22.0,
+        "vol_mult": 1.2,
+        "sl_mult_pas": 1.2,
+        "tp_mult_pas": 5.0,
+        "sl_mult_tb": 4.0
+      },
+      "in_sample": {
+        "net_pnl_pct": 10.559677,
+        "winrate": 22.1034,
+        "trades_count": 561,
+        "tb_pnl_pct": 5.090348,
+        "pas_pnl_pct": 5.469329
+      }
+    },
+    "ICPUSDT": {
+      "hyperparams": {
+        "adx_threshold": 23.0,
+        "vol_mult": 1.3,
+        "sl_mult_pas": 1.2,
+        "tp_mult_pas": 6.0,
+        "sl_mult_tb": 3.5
+      },
+      "in_sample": {
+        "net_pnl_pct": -44.287214,
+        "winrate": 16.9165,
+        "trades_count": 467,
+        "tb_pnl_pct": 0.360468,
+        "pas_pnl_pct": -44.647682
+      }
+    },
+    "JUPUSDT": {
+      "hyperparams": {
+        "adx_threshold": 20.0,
+        "vol_mult": 1.5,
+        "sl_mult_pas": 1.2,
+        "tp_mult_pas": 5.0,
+        "sl_mult_tb": 3.0
+      },
+      "in_sample": {
+        "net_pnl_pct": 21.219982,
+        "winrate": 23.1527,
+        "trades_count": 406,
+        "tb_pnl_pct": -10.482025,
+        "pas_pnl_pct": 31.702008
+      }
+    },
+    "OPUSDT": {
+      "hyperparams": {
+        "adx_threshold": 20.0,
+        "vol_mult": 1.5,
+        "sl_mult_pas": 1.2,
+        "tp_mult_pas": 4.0,
+        "sl_mult_tb": 3.0
+      },
+      "in_sample": {
+        "net_pnl_pct": 13.967774,
+        "winrate": 24.0826,
+        "trades_count": 436,
+        "tb_pnl_pct": 13.008716,
+        "pas_pnl_pct": 0.959058
+      }
+    },
+    "STRKUSDT": {
+      "hyperparams": {
+        "adx_threshold": 23.0,
+        "vol_mult": 1.5,
+        "sl_mult_pas": 1.2,
+        "tp_mult_pas": 7.0,
+        "sl_mult_tb": 3.5
+      },
+      "in_sample": {
+        "net_pnl_pct": 12.167878,
+        "winrate": 15.9383,
+        "trades_count": 389,
+        "tb_pnl_pct": 2.775272,
+        "pas_pnl_pct": 9.392606
+      }
+    },
+    "RENDERUSDT": {
+      "hyperparams": {
+        "adx_threshold": 23.0,
+        "vol_mult": 1.5,
+        "sl_mult_pas": 1.5,
+        "tp_mult_pas": 7.0,
+        "sl_mult_tb": 3.0
+      },
+      "in_sample": {
+        "net_pnl_pct": 43.032189,
+        "winrate": 19.8225,
+        "trades_count": 338,
+        "tb_pnl_pct": 9.896655,
+        "pas_pnl_pct": 33.135533
+      }
+    },
+    "PYTHUSDT": {
+      "hyperparams": {
+        "adx_threshold": 23.0,
+        "vol_mult": 1.3,
+        "sl_mult_pas": 1.2,
+        "tp_mult_pas": 5.0,
+        "sl_mult_tb": 3.0
+      },
+      "in_sample": {
+        "net_pnl_pct": -12.977062,
+        "winrate": 19.883,
+        "trades_count": 513,
+        "tb_pnl_pct": 16.213322,
+        "pas_pnl_pct": -29.190383
+      }
+    }
+  }
+}

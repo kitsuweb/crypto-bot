@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trade Bot Mini App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <div class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <header class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-lg">
+      <p class="text-xs uppercase tracking-wider text-slate-400">Telegram Mini App</p>
+      <div class="mt-2 flex items-center justify-between">
+        <h1 class="text-2xl font-bold">Crypto Trade Bot</h1>
+        <div class="text-right">
+          <p class="text-slate-400 text-sm">Общий баланс</p>
+          <p id="totalBalance" class="text-2xl font-semibold text-emerald-400">-- USDT</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="lg:col-span-2 rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-semibold">Динамика цен</h2>
+          <span id="lastUpdate" class="text-xs text-slate-400">Обновление...</span>
+        </div>
+        <canvas id="marketChart" height="120"></canvas>
+      </div>
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+        <h2 class="text-lg font-semibold mb-3">Сводка</h2>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between"><span class="text-slate-400">Активов</span><span id="coinsCount">19</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Леверидж</span><span id="leverage">--</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Открытых позиций</span><span id="positions">--</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">24h среднее</span><span id="avgChange">--</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+      <h2 class="text-lg font-semibold mb-4">Монеты (19)</h2>
+      <div id="coinsList" class="space-y-2"></div>
+    </section>
+  </div>
+
+  <script>
+    const API_BASE = "https://bot.2kadra.online";
+    let chart;
+    const fmtPrice = (v) => v === null || v === undefined ? "--" : Number(v).toLocaleString("en-US", { maximumFractionDigits: 6 });
+    const fmtChange = (v) => v === null || v === undefined ? "--" : `${v >= 0 ? "+" : ""}${Number(v).toFixed(2)}%`;
+    async function getJson(url, options) { const resp = await fetch(url, options); if (!resp.ok) throw new Error(`HTTP ${resp.status}`); return resp.json(); }
+    function shortSymbol(sym) { return sym.replace("/USDT:USDT", ""); }
+    function drawChart(items) {
+      const labels = items.map((x) => shortSymbol(x.symbol));
+      const data = items.map((x) => x.change_24h ?? 0);
+      if (chart) chart.destroy();
+      chart = new Chart(document.getElementById("marketChart"), { type: "bar", data: { labels, datasets: [{ label: "24h %", data }] } });
+    }
+    async function sendOrder(symbol, side) {
+      const data = await getJson(`${API_BASE}/api/manual_order`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ symbol, side }) });
+      alert(data.message || "Signal sent");
+    }
+    function renderCoins(items) {
+      const root = document.getElementById("coinsList");
+      root.innerHTML = "";
+      for (const item of items) {
+        const row = document.createElement("div");
+        row.className = "grid grid-cols-12 gap-2 items-center rounded-xl border border-slate-800 bg-slate-950/60 px-3 py-2";
+        row.innerHTML = `<div class="col-span-4 font-medium">${shortSymbol(item.symbol)}</div><div class="col-span-3 text-sm text-slate-300">$${fmtPrice(item.price)}</div><div class="col-span-2 text-sm ${(item.change_24h ?? 0) >= 0 ? "text-emerald-400" : "text-rose-400"}">${fmtChange(item.change_24h)}</div><div class="col-span-3 flex justify-end gap-2"><button class="buyBtn rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3 py-1 text-xs font-semibold" data-sym="${item.symbol}">Buy</button><button class="sellBtn rounded-lg bg-rose-600 hover:bg-rose-500 px-3 py-1 text-xs font-semibold" data-sym="${item.symbol}">Sell</button></div>`;
+        root.appendChild(row);
+      }
+      root.querySelectorAll(".buyBtn").forEach((btn) => btn.addEventListener("click", () => sendOrder(btn.dataset.sym, "buy")));
+      root.querySelectorAll(".sellBtn").forEach((btn) => btn.addEventListener("click", () => sendOrder(btn.dataset.sym, "sell")));
+    }
+    async function refresh() {
+      const [status, market] = await Promise.all([getJson(`${API_BASE}/api/status`), getJson(`${API_BASE}/api/market-overview`)]);
+      const items = market.items || [];
+      document.getElementById("totalBalance").textContent = `${Number(status.balance || 0).toFixed(2)} USDT`;
+      document.getElementById("coinsCount").textContent = String(items.length || 19);
+      document.getElementById("leverage").textContent = `${status.leverage || "--"}x`;
+      document.getElementById("positions").textContent = String(status.open_positions_count ?? "--");
+      const validChanges = items.map((x) => x.change_24h).filter((v) => typeof v === "number");
+      const avg = validChanges.length ? validChanges.reduce((a, b) => a + b, 0) / validChanges.length : null;
+      document.getElementById("avgChange").textContent = fmtChange(avg);
+      document.getElementById("lastUpdate").textContent = `Обновлено: ${new Date().toLocaleTimeString("ru-RU")}`;
+      renderCoins(items);
+      drawChart(items);
+    }
+    refresh();
+    setInterval(refresh, 15000);
+  </script>
+</body>
+</html>
