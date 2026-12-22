@@ -7,6 +7,10 @@ status/PnL through a Telegram bot and a small FastAPI web dashboard. Includes
 a backtesting engine used to validate strategies against historical OHLCV
 data before they go live.
 
+## Reviewing the project
+
+Start with the backtesting engine to explore how strategies behave on historical data. Use `DRY_RUN` for simulations with a virtual balance. Historical results do not predict future returns.
+
 ## Features
 
 - **Live trading** on Bybit perpetual futures via `ccxt`/`pybit`, with a
